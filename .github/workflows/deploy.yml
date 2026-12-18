@@ -1,0 +1,24 @@
+name: S3 DEPLOY
+on:
+  push:
+   branches:
+    -main
+
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+      - name: Are you there code?
+        run: ls
+      - name: Validate JSON config
+        run: python3 -m json.tool services.json > /dev/null
+      - name: docker image build
+        run: docker build -t travisbickle24/service-status-dashboard:gta
+      - name: docker login
+        with:
+          username: ${{vars.DOCKER_USER_NAME}}
+          password: ${{secrets.DOCKER_PASSWORD}}
+      
