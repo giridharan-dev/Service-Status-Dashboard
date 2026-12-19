@@ -32,9 +32,9 @@ jobs:
           aws-region: us-east-1
       - name: Sync to S3
         run: |
-          aws s3 sync . s3://${{secrets.S3_BUCKET}} \
+          aws s3 sync . s3://${{ secrets.S3_BUCKET }} \
             --exclude ".git/*" --exclude ".github/*" \
             --exclude "Dockerfile" --exclude ".dockerignore" \
-            --exclude "README.md" --delete
-            --exclude "README.md" --exclude "screenshot.png" --delete
+            --exclude "README.md" --exclude "screenshot.png" \
+            --delete
       
