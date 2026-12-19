@@ -1,5 +1,5 @@
 [
   { "name": "GitHub Status API", "url": "https://www.githubstatus.com/api/v2/status.json" },
   { "name": "Public API (httpbin)", "url": "https://httpbin.org/status/200" },
-  { "name": "My Flask App", "url": "http://YOUR-EC2-IP:5000/health" }
+  { "name": "Cloudflare Status", "url": "https://www.cloudflarestatus.com/api/v2/status.json" }
 ]
