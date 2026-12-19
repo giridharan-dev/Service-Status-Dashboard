@@ -8,6 +8,8 @@ A real-time dashboard that checks whether services are up, shows response times,
 
 **Live demo:** [View the dashboard](http://demo-status-dashboard.s3-website-us-east-1.amazonaws.com)
 
+**Docker image:** [travisbickle24/service-status-dashboard](https://hub.docker.com/r/travisbickle24/service-status-dashboard)
+
 ## Features
 - Live up/down status for each service
 - Response time in milliseconds
@@ -18,9 +20,19 @@ A real-time dashboard that checks whether services are up, shows response times,
 ## Tech Stack
 HTML, CSS, JavaScript, Docker, Nginx, GitHub Actions, AWS S3
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Developer] -->|git push| B[GitHub Actions]
+    B --> C[Docker Hub]
+    B --> D[AWS S3]
+    D --> E[Browser]
+```
+
 ## Project Structure
 ```
-status-dashboard/
+Service-Status-Dashboard/
 ├── index.html
 ├── services.json
 ├── Dockerfile
@@ -45,14 +57,18 @@ The service must allow CORS for the browser to read its response.
 
 ## CI/CD Pipeline
 On every push to `main`, GitHub Actions:
-1. Validates `services.json`
-2. Configures AWS credentials from repository secrets
-3. Syncs the files to the S3 bucket
+1. Checks out the code
+2. Validates `services.json`
+3. Builds the Docker image and pushes it to Docker Hub
+4. Authenticates to AWS using repository secrets
+5. Syncs the site files to the S3 bucket
 
-## Required GitHub Secrets
-- `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
-- `S3_BUCKET`
+## Required GitHub Secrets and Variables
+- `AWS_ACCESS_KEY_ID` (secret)
+- `AWS_SECRET_ACCESS_KEY` (secret)
+- `S3_BUCKET` (secret)
+- `DOCKER_PASSWORD` (secret, a Docker Hub access token)
+- `DOCKER_USER_NAME` (variable)
 
 ## What I Learned
 - Containerizing a static site with Nginx
