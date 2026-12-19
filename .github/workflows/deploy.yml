@@ -36,4 +36,5 @@ jobs:
             --exclude ".git/*" --exclude ".github/*" \
             --exclude "Dockerfile" --exclude ".dockerignore" \
             --exclude "README.md" --delete
+            --exclude "README.md" --exclude "screenshot.png" --delete
       

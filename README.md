@@ -1,10 +1,12 @@
 # Service Status Dashboard
 
-![Deploy](https://github.com/YOUR-USERNAME/status-dashboard/actions/workflows/deploy.yml/badge.svg)
+[![Deploy](https://github.com/giridharan-dev/Service-Status-Dashboard/actions/workflows/deploy.yml/badge.svg)](https://github.com/giridharan-dev/Service-Status-Dashboard/actions)
 
 A real-time dashboard that checks whether services are up, shows response times, and auto-refreshes every 30 seconds.
 
-**Live demo:** http://YOUR-BUCKET.s3-website.ap-south-1.amazonaws.com
+![Dashboard](screenshot.png)
+
+**Live demo:** [View the dashboard](http://demo-status-dashboard.s3-website-us-east-1.amazonaws.com)
 
 ## Features
 - Live up/down status for each service
